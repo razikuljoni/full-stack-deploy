@@ -1,0 +1,31 @@
+version: "3.8"
+
+services:
+    server:
+        build: ./server
+        container_name: fullstack-server
+        ports:
+            - "8000:8000"
+        environment:
+            - PORT=8000
+        networks:
+            - fullstack-network
+
+    client:
+        build:
+            context: ./client
+            args:
+                - VITE_BASE_API_URL=http://localhost:8000 # Build arg
+        container_name: fullstack-client
+        ports:
+            - "5173:3000"
+        networks:
+            - fullstack-network
+        depends_on:
+            - server
+        environment:
+            - NODE_ENV=production # Not used for Vite after build
+
+networks:
+    fullstack-network:
+        driver: bridge
